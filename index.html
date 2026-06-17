@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mundo-Postres</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#fff7f8;
+color:#333;
+}
+
+header{
+background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+color:white;
+text-align:center;
+padding:25px;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav{
+margin-top:10px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:bold;
+}
+
+section{
+padding:70px 10%;
+min-height:100vh;
+}
+
+.hero{
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+justify-content:space-between;
+gap:30px;
+}
+
+.hero-text{
+flex:1;
+}
+
+.hero-text h1{
+font-size:3rem;
+margin-bottom:20px;
+}
+
+.hero-text p{
+font-size:1.2rem;
+margin-bottom:20px;
+}
+
+.btn{
+background:#ff4d6d;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:8px;
+text-decoration:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+.hero img{
+width:450px;
+max-width:100%;
+border-radius:20px;
+}
+
+h2{
+text-align:center;
+margin-bottom:30px;
+font-size:2.5rem;
+color:#ff4d6d;
+}
+
+.productos{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+text-align:center;
+}
+
+.precio{
+font-size:1.3rem;
+font-weight:bold;
+color:#ff4d6d;
+margin:10px 0;
+}
+
+.card button{
+background:#ff4d6d;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+}
+
+#carrito{
+background:white;
+padding:25px;
+border-radius:15px;
+margin-top:30px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+#listaCarrito li{
+margin:10px 0;
+}
+
+.total{
+font-size:1.5rem;
+font-weight:bold;
+color:#ff4d6d;
+margin-top:15px;
+}
+
+form{
+max-width:600px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input, textarea{
+padding:15px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+form button{
+background:#ff4d6d;
+color:white;
+border:none;
+padding:15px;
+border-radius:8px;
+cursor:pointer;
+}
+
+footer{
+background:#ff4d6d;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+width:60px;
+height:60px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+font-size:30px;
+text-decoration:none;
+box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+
+@media(max-width:768px){
+.hero{
+flex-direction:column;
+text-align:center;
+}
+
+.hero-text h1{
+font-size:2.2rem;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍰 Mundo-Postres</h1>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#productos">Productos</a>
+<a href="#pedidos">Pedidos</a>
+</nav>
+</header>
+
+<section id="inicio">
+
+<div class="hero">
+
+<div class="hero-text">
+<h1>Bienvenido a Mundo-Postres</h1>
+
+<p>
+Los mejores postres artesanales elaborados con amor,
+ingredientes frescos y sabores irresistibles.
+</p>
+
+<a href="#productos" class="btn">Ver Catálogo</a>
+</div>
+
+<img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=1200" alt="Postres">
+
+</div>
+
+</section>
+
+<section id="productos">
+
+<h2>Nuestros Postres</h2>
+
+<div class="productos">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800">
+<div class="card-content">
+<h3>Pastel de Chocolate</h3>
+<p>Chocolate premium.</p>
+<p class="precio">$15</p>
+<button onclick="agregar('Pastel de Chocolate',15)">Agregar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800">
+<div class="card-content">
+<h3>Cheesecake</h3>
+<p>Con frutos rojos.</p>
+<p class="precio">$12</p>
+<button onclick="agregar('Cheesecake',12)">Agregar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800">
+<div class="card-content">
+<h3>Cupcakes</h3>
+<p>Sabores variados.</p>
+<p class="precio">$8</p>
+<button onclick="agregar('Cupcakes',8)">Agregar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519869325930-281384150729?w=800">
+<div class="card-content">
+<h3>Donas</h3>
+<p>Glaseadas y rellenas.</p>
+<p class="precio">$5</p>
+<button onclick="agregar('Donas',5)">Agregar</button>
+</div>
+</div>
+
+</div>
+
+<div id="carrito">
+<h2>🛒 Carrito</h2>
+
+<ul id="listaCarrito"></ul>
+
+<div class="total">
+Total: $<span id="total">0</span>
+</div>
+
+</div>
+
+</section>
+
+<section id="pedidos">
+
+<h2>Realizar Pedido</h2>
+
+<form onsubmit="enviarPedido(event)">
+<input type="text" id="nombre" placeholder="Nombre completo" required>
+
+<input type="email" placeholder="Correo electrónico" required>
+
+<textarea id="mensaje" rows="5" placeholder="Detalles del pedido"></textarea>
+
+<button type="submit">Enviar Pedido</button>
+</form>
+
+</section>
+
+<footer>
+<h3>Mundo-Postres © 2026</h3>
+<p>Endulzando momentos especiales.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/50588888888" target="_blank">
+☎
+</a>
+
+<script>
+
+let total = 0;
+
+function agregar(nombre, precio){
+
+const lista =
+document.getElementById("listaCarrito");
+
+const item =
+document.createElement("li");
+
+item.textContent =
+nombre + " - $" + precio;
+
+lista.appendChild(item);
+
+total += precio;
+
+document.getElementById("total").textContent =
+total;
+}
+
+function enviarPedido(e){
+
+e.preventDefault();
+
+const nombre =
+document.getElementById("nombre").value;
+
+alert(
+"Gracias por tu pedido, " +
+nombre +
+". Mundo-Postres se comunicará contigo pronto."
+);
+
+}
+
+</script>
+
+</body>
+</html>
